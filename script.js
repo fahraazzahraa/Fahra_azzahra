@@ -1,356 +1,112 @@
 
-// ==============================
-// 1. NAVIGATION
-// ==============================
+// ========================================
+// 1. MOBILE NAVIGATION
+// ========================================
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", function () {
-    navLinks.classList.toggle("active");
-});
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function () {
+        const isOpen = navLinks.classList.toggle("active");
 
-document.querySelectorAll(".nav-links a").forEach(function(link) {
-    link.addEventListener("click", function() {
-        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Tutup menu" : "Buka menu"
+        );
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
     });
-});
 
+    // Tutup menu setelah salah satu link diklik
+    navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            navLinks.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Buka menu");
+            menuToggle.textContent = "☰";
+        });
+    });
 
-// ==============================
-// 2. FOOTER YEAR
-// ==============================
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-
-// ==============================
-// 3. IMAGE PROCESSING
-// ==============================
-
-function processImage(file) {
-
-    return new Promise(function(resolve, reject) {
-
-        if (!file || !file.type.startsWith("image/")) {
-            reject(new Error("File harus berupa gambar."));
-            return;
+    // Tutup menu jika pengguna mengeklik di luar navigasi
+    document.addEventListener("click", function (event) {
+        if (
+            !navLinks.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            navLinks.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Buka menu");
+            menuToggle.textContent = "☰";
         }
-
-        const reader = new FileReader();
-
-        reader.onload = function(event) {
-
-            const image = new Image();
-
-            image.onload = function() {
-
-                const canvas = document.createElement("canvas");
-
-                const maxWidth = 1200;
-                const maxHeight = 1200;
-
-                let width = image.width;
-                let height = image.height;
-
-                const scale = Math.min(
-                    1,
-                    maxWidth / width,
-                    maxHeight / height
-                );
-
-                width = Math.round(width * scale);
-                height = Math.round(height * scale);
-
-                canvas.width = width;
-                canvas.height = height;
-
-                const context = canvas.getContext("2d");
-
-                context.drawImage(
-                    image,
-                    0,
-                    0,
-                    width,
-                    height
-                );
-
-                const result = canvas.toDataURL(
-                    "image/jpeg",
-                    0.8
-                );
-
-                resolve(result);
-            };
-
-            image.onerror = reject;
-            image.src = event.target.result;
-        };
-
-        reader.onerror = reject;
-
-        reader.readAsDataURL(file);
     });
 }
 
 
-// ==============================
-// 4. PROFILE PHOTO
-// ==============================
+// ========================================
+// 2. AUTOMATIC FOOTER YEAR
+// ========================================
 
-const profileUpload = document.getElementById("profileUpload");
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
+
+
+// ========================================
+// 3. CHECK PROFILE PHOTO
+// ========================================
 
 const profileImage = document.getElementById("profileImage");
+const photoError = document.getElementById("photoError");
 
-const profilePlaceholder =
-    document.getElementById("profilePlaceholder");
+if (profileImage) {
+    profileImage.addEventListener("error", function () {
+        profileImage.style.display = "none";
 
+        if (photoError) {
+            photoError.style.display = "flex";
+        }
 
-// Load saved profile
-
-const savedProfile = localStorage.getItem("fahraProfile");
-
-if (savedProfile) {
-
-    profileImage.src = savedProfile;
-
-    profileImage.style.display = "block";
-
-    profilePlaceholder.style.display = "none";
-}
-
-
-// Upload new profile
-
-profileUpload.addEventListener("change", async function(event) {
-
-    const file = event.target.files[0];
-
-    if (!file) return;
-
-    try {
-
-        const imageData = await processImage(file);
-
-        localStorage.setItem("fahraProfile", imageData);
-
-        profileImage.src = imageData;
-
-        profileImage.style.display = "block";
-
-        profilePlaceholder.style.display = "none";
-
-        alert("Foto profil berhasil diperbarui! 💚");
-
-    } catch (error) {
-
-        alert("Foto gagal diunggah. Coba gunakan foto lain.");
-
-    }
-
-    event.target.value = "";
-});
-
-
-// ==============================
-// 5. GALLERY
-// ==============================
-
-const galleryUpload = document.getElementById("galleryUpload");
-
-const galleryGrid = document.getElementById("galleryGrid");
-
-let galleryPhotos = [];
-
-
-// Load saved gallery
-
-try {
-
-    galleryPhotos = JSON.parse(
-        localStorage.getItem("fahraGallery") || "[]"
-    );
-
-} catch (error) {
-
-    galleryPhotos = [];
-
-}
-
-
-// Save gallery
-
-function saveGallery() {
-
-    try {
-
-        localStorage.setItem(
-            "fahraGallery",
-            JSON.stringify(galleryPhotos)
-        );
-
-        return true;
-
-    } catch (error) {
-
-        alert(
-            "Penyimpanan browser penuh. " +
-            "Coba gunakan foto yang lebih kecil."
-        );
-
-        return false;
-    }
-}
-
-
-// Display gallery
-
-function displayGallery() {
-
-    galleryGrid.innerHTML = "";
-
-    if (galleryPhotos.length === 0) {
-
-        galleryGrid.innerHTML = `
-            <div class="gallery-item empty-gallery">
-                <div class="gallery-placeholder">
-                    <span>🌿</span>
-                    <p>Your memories go here</p>
-                </div>
-            </div>
-
-            <div class="gallery-item empty-gallery">
-                <div class="gallery-placeholder">
-                    <span>📸</span>
-                    <p>Upload your photos</p>
-                </div>
-            </div>
-
-            <div class="gallery-item empty-gallery">
-                <div class="gallery-placeholder">
-                    <span>💚</span>
-                    <p>Little moments</p>
-                </div>
-            </div>
-
-            <div class="gallery-item empty-gallery">
-                <div class="gallery-placeholder">
-                    <span>🦋</span>
-                    <p>Beautiful memories</p>
-                </div>
-            </div>
-        `;
-
-        return;
-    }
-
-
-    galleryPhotos.forEach(function(photo, index) {
-
-        const item = document.createElement("div");
-
-        item.className = "gallery-item";
-
-        const image = document.createElement("img");
-
-        image.src = photo;
-
-        image.alt = "Foto galeri " + (index + 1);
-
-
-        const deleteButton = document.createElement("button");
-
-        deleteButton.className = "delete-photo";
-
-        deleteButton.textContent = "×";
-
-        deleteButton.type = "button";
-
-        deleteButton.title = "Hapus foto";
-
-
-        deleteButton.addEventListener("click", function() {
-
-            const confirmDelete = confirm(
-                "Yakin ingin menghapus foto ini?"
-            );
-
-            if (confirmDelete) {
-
-                galleryPhotos.splice(index, 1);
-
-                if (saveGallery()) {
-
-                    displayGallery();
-
-                } else {
-
-                    galleryPhotos.splice(index, 0, photo);
-
-                }
-            }
-        });
-
-
-        item.appendChild(image);
-
-        item.appendChild(deleteButton);
-
-        galleryGrid.appendChild(item);
-
+        console.error("Foto profil gagal dimuat:", profileImage.src);
     });
 
+    profileImage.addEventListener("load", function () {
+        profileImage.style.display = "block";
+
+        if (photoError) {
+            photoError.style.display = "none";
+        }
+
+        console.log("Foto profil berhasil dimuat!");
+    });
 }
 
 
-// Upload gallery photos
+// ========================================
+// 4. CHECK GALLERY PHOTOS
+// ========================================
 
-galleryUpload.addEventListener("change", async function(event) {
+const galleryImages = document.querySelectorAll(".gallery-item img");
 
-    const files = Array.from(event.target.files);
+galleryImages.forEach(function (image) {
+    image.addEventListener("error", function () {
+        console.error("Foto galeri gagal dimuat:", image.src);
+        image.classList.add("image-error");
+        image.parentElement.classList.add("gallery-image-error");
+    });
 
-    if (files.length === 0) return;
-
-    for (const file of files) {
-
-        if (galleryPhotos.length >= 12) {
-
-            alert("Galeri maksimal 12 foto ya!");
-
-            break;
-        }
-
-        try {
-
-            const imageData = await processImage(file);
-
-            galleryPhotos.push(imageData);
-
-            if (!saveGallery()) {
-
-                galleryPhotos.pop();
-
-                break;
-            }
-
-        } catch (error) {
-
-            alert("Ada foto yang gagal diunggah.");
-        }
-    }
-
-    displayGallery();
-
-    event.target.value = "";
-
+    image.addEventListener("load", function () {
+        image.classList.remove("image-error");
+        image.parentElement.classList.remove("gallery-image-error");
+    });
 });
 
 
-// ==============================
-// 6. INITIALIZE WEBSITE
-// ==============================
-
-displayGallery();
+// ========================================
+// 5. WEBSITE READY
+// ========================================
 
 console.log("Fahra's Portfolio is ready! 💚");
