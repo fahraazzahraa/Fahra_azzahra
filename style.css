@@ -243,6 +243,7 @@ button {
 }
 
 
+
 /* PROFILE */
 
 .profile-card {
@@ -263,6 +264,7 @@ button {
 }
 
 .profile-frame {
+    width: 100%;
     height: 310px;
     background: linear-gradient(135deg, #e5f1e9, #e8f1f8);
     border-radius: 20px;
@@ -272,10 +274,34 @@ button {
 }
 
 .profile-frame img {
-    display: none;
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
+}
+
+.profile-info {
+    padding: 16px 5px 7px;
+}
+
+.profile-info h3 {
+    font-size: 17px;
+}
+
+.profile-info p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.profile-badge {
+    display: inline-block;
+    background: var(--blue-light);
+    color: var(--blue-dark);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    margin-top: 9px;
 }
 
 .profile-placeholder {
