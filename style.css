@@ -949,3 +949,122 @@ footer p + p {
     }
 
 }
+
+
+/* ========================================
+   PROFILE PHOTO FIX
+======================================== */
+
+.profile-frame {
+    position: relative;
+    min-height: 310px;
+}
+
+.profile-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 310px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.photo-error {
+    display: none;
+    width: 100%;
+    min-height: 310px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background: #f5e9e9;
+    color: #8b5555;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   GALLERY PHOTO FIX
+======================================== */
+
+.gallery-grid {
+    align-items: stretch;
+}
+
+.gallery-item {
+    min-height: 230px;
+    position: relative;
+    isolation: isolate;
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.gallery-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 28px 15px 14px;
+    color: white;
+    background: linear-gradient(
+        to top,
+        rgba(25, 45, 38, 0.85),
+        rgba(25, 45, 38, 0)
+    );
+}
+
+.gallery-caption h3 {
+    font-size: 15px;
+    margin-bottom: 2px;
+}
+
+.gallery-caption p {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.06);
+}
+
+.gallery-image-error {
+    display: grid;
+    place-items: center;
+    background: #f5e9e9;
+}
+
+.gallery-image-error::after {
+    content: "Foto tidak dapat dimuat";
+    color: #8b5555;
+    font-size: 12px;
+    padding: 12px;
+}
+
+.gallery-item img.image-error {
+    display: none;
+}
+
+
+/* ========================================
+   MOBILE PHOTO FIX
+======================================== */
+
+@media (max-width: 700px) {
+    .profile-frame,
+    .profile-frame img,
+    .photo-error {
+        min-height: 280px;
+    }
+
+    .gallery-item {
+        min-height: 175px;
+    }
+}
+
