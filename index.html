@@ -83,36 +83,23 @@
 
         </div>
 
-        <!-- PROFILE PHOTO -->
-        <div class="profile-card">
+        
+<div class="profile-frame">
 
-            <div class="profile-frame">
+    <img
+        id="profileImage"
+        src="./image/ara.png"
+        alt="Foto Fahra Azzahra Lubis"
+        loading="eager"
+    >
 
-                <img
-                    id="profileImage"
-                    src="./image/ara.png"
-                    alt="Foto Fahra Azzahra Lubis"
-                    loading="eager"
-                    onerror="this.style.display='none'; document.getElementById('photoError').style.display='flex';"
-                >
+    <div id="photoError" class="photo-error">
+        Foto tidak ditemukan.
+        Periksa folder image/ara.png
+    </div>
 
-                <div id="photoError" style="
-                    display: none;
-                    width: 100%;
-                    height: 100%;
-                    align-items: center;
-                    justify-content: center;
-                    text-align: center;
-                    padding: 20px;
-                    background: #f5e9e9;
-                    color: #8b5555;
-                    box-sizing: border-box;
-                ">
-                    Foto tidak ditemukan.<br>
-                    Periksa folder image/ara.png
-                </div>
+</div>
 
-            </div>
 
             <div class="profile-info">
                 <h3>Fahra Azzahra Lubis</h3>
